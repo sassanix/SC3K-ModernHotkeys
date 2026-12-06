@@ -1,0 +1,127 @@
+# ==============================================================================
+# SC3K-ModernHotkeys Configuration
+# ==============================================================================
+# Place this file as:
+#   <SC3KU>\Apps\SC3K-ModernHotkeys.ini   (portable, next to the DLL)
+#   OR
+#   <Documents>\SimCity\SC3K-ModernHotkeys\SC3K-ModernHotkeys.ini
+#
+# Live in-game commands (Ctrl+Alt+Shift+C):
+#   ModernHotkeys                        - Toggle plugin On / Off
+#   HotkeysPreset <modern|wasd_minimal|classic> - Switch preset live
+#   HotkeysBlockF12                      - Toggle blocking Steam F12 toolbar toggle
+#   HotkeysRightClick                    - Toggle quick right-click cancel tool
+#   HotkeysList                          - Show all active custom bindings
+#   HotkeysReload                        - Reload this INI live
+#   HotkeysHelp                          - Show help dialog
+# ==============================================================================
+
+[general]
+# Master enable switch
+enabled = true
+
+# Base preset loaded before applying custom [bindings] overrides:
+#   modern       - Full modern city-builder controls (Space=Pause, 1-4=Speeds,
+#                  Z/X/C=Cycle R/C/I zoning, Tab=Underground views, F5=Save,
+#                  F11=Toggle UI, F12=Blocked for Steam, Mouse4/5=Cancel/Bulldoze)
+#   wasd_minimal - Only restores R/C/I zoning on Z/X/C (for SC3K-ModernCamera
+#                  WASD/QE users) + F12 Steam fix + F5 safety; leaves Space & 1-5 stock
+#   classic      - No preset overrides (only your explicit [bindings] entries apply)
+preset = modern
+
+# Prevent F12 (Steam screenshot key) from toggling SC3K's toolbar on/off
+block_f12_toolbar = true
+
+# Quick right-click (without dragging) cancels the active tool and returns to pointer.
+# Normal right-click dragging continues scrolling the map normally.
+right_click_cancels_tool = false
+
+# Maximum cursor travel in pixels to count as a quick right-click (not a drag)
+right_click_drag_threshold_px = 5
+
+# Post brief feedback on SC3K's News Ticker when cycling zoning density or changing speed
+ticker_feedback = true
+
+# Time in milliseconds before tapping a cycle key (e.g. Z/X/C) resets to its first tier
+# (0 = remember position until you pick a different tool)
+cycle_reset_ms = 0
+
+# Logging verbosity: off, normal, verbose
+log_level = normal
+
+
+[bindings]
+# Format: <KeyCombo> = <action_name>
+#
+# Supported modifiers: Ctrl+, Shift+, Alt+  (e.g. Shift+Z, Ctrl+1, Alt+G)
+# Supported keys:
+#   A-Z, 0-9, F1-F12, Space, Tab, Backtick (or Grave), Enter, Escape,
+#   Backspace, Insert, Delete, Home, End, PageUp, PageDown,
+#   Minus, Equals, LeftBracket, RightBracket, Backslash, Semicolon,
+#   Apostrophe, Comma, Period, Slash, Numpad0-Numpad9,
+#   Mouse4 (or XButton1), Mouse5 (or XButton2)
+#
+# Set an action to `none` to unbind a preset key, or `block` to swallow a stock SC3K key.
+#
+# Note: W, A, S, D, Q, E are intentionally left unbound in the default preset so
+# SC3K-ModernCamera can handle WASD panning and Q/E rotation without conflicts, and
+# Alt+P / Alt+] / Alt+[ / Alt+= / Alt+- / Alt+M are left free for SC3K-CustomMusic.
+#
+# Uncomment and customize any bindings below (these override the chosen preset):
+#
+# --- Speed & Pause ---
+# Space = pause_toggle
+# 1 = speed_turtle
+# 2 = speed_llama
+# 3 = speed_cheetah
+# 4 = speed_swallow
+# 5 = speed_pause
+#
+# --- Zoning (Smart Cycle or Direct Density) ---
+# Z = cycle_residential
+# X = cycle_commercial
+# C = cycle_industrial
+# Shift+Z = zone_res_high
+# Shift+X = zone_com_high
+# Shift+C = zone_ind_high
+# V = dezone
+# Y = zone_landfill
+#
+# --- Underground Views & Camera ---
+# Tab = view_cycle_underground
+# Shift+Tab = view_surface
+# Backtick = view_pipes
+# Shift+Backtick = view_subway
+# Home = camera_go_home
+#
+# --- Safety & UI ---
+# F5 = save_city
+# F11 = toggle_ui
+# F12 = block
+#
+# --- Mouse Thumb Buttons ---
+# Mouse4 = cancel_tool
+# Mouse5 = demolish
+#
+# --- All Available Action Names ---
+# Speed:       pause_toggle, speed_pause, speed_turtle, speed_llama, speed_cheetah,
+#              speed_swallow, speed_up, speed_down
+# Zoning:      cycle_residential, cycle_commercial, cycle_industrial,
+#              zone_res_low, zone_res_med, zone_res_high,
+#              zone_com_low, zone_com_med, zone_com_high,
+#              zone_ind_low, zone_ind_med, zone_ind_high,
+#              zone_landfill, dezone
+# Demolish:    demolish, cancel_tool
+# Transport:   cycle_roads, cycle_rail, road, highway, bus_stop, rail,
+#              train_station, subway, subway_station
+# Utilities:   cycle_utilities, power_lines, power_plants, water_pipes,
+#              water_buildings, garbage_buildings
+# Civic/Parks: cycle_police, cycle_education, cycle_parks, police, jail, fire,
+#              hospital, school, college, small_park, large_park, trees, surface_water
+# Views:       view_surface, view_pipes, view_subway, view_cycle_underground,
+#              toggle_grid, toggle_ui, toggle_coords, camera_go_home, center_on_cursor,
+#              zoom_in, zoom_out, rotate_cw, rotate_ccw, zoom_1, zoom_2, zoom_3, zoom_4, zoom_5
+# Windows:     advisors, budget, ordinances, data_maps, neighbors, landmarks,
+#              rewards, layers, preferences, cheat_dialog, snapshot, view_snapshots
+# File/System: save_city, save_city_as, load_city, new_city, starter_town, real_terrain, quit
+# Special:     block (swallows stock SC3K key), none (removes preset binding)
